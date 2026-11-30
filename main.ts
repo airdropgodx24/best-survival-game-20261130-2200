@@ -5,7 +5,7 @@
 // dossier.json with buildDossier from the kit library in vendor/.
 // Node 22 standard library only; deterministic: same input, same bytes.
 
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -13,7 +13,6 @@ import { buildDossier } from './vendor/makefun-game.ts';
 const repoDir = fileURLToPath(new URL('.', import.meta.url));
 const outDir = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
 
-rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
 cpSync(join(repoDir, 'game'), join(outDir, 'game'), { recursive: true });
 cpSync(join(repoDir, 'screenshots'), join(outDir, 'screenshots'), { recursive: true });
